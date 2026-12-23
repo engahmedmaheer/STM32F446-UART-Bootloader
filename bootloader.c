@@ -2,9 +2,6 @@
  * bootloader.c - UART bootloader for STM32F446RE
  *
  * Author: Ahmed Maher
- *
- * Function names, command set and packet format follow Mousa Mahmoud's
- * bootloader: https://github.com/Musa-Mahmoud/Bootloader
  */
 
 #include <string.h>

@@ -3,9 +3,6 @@
  *
  * Author: Ahmed Maher
  *
- * Function names, command set and packet format follow Mousa Mahmoud's
- * bootloader: https://github.com/Musa-Mahmoud/Bootloader
- *
  * Packet sent by the host:
  *   [0]        number of bytes that follow this one
  *   [1]        command code
