@@ -2,7 +2,7 @@
 
 A bootloader for the NUCLEO-F446RE board. It receives commands from a computer over UART, writes new firmware to flash, and starts the application only if its CRC is correct.
 
-> **Status:** builds with the STM32 HAL, and the application check passed a simulated power-cut test on a PC. Not yet tested on a real board.
+> **Status:** builds with the STM32 HAL, and `host.py` passed update and interrupted-update tests against the bootloader code in a PC simulation. Not yet tested on a real board.
 
 ## How it starts
 
@@ -58,7 +58,24 @@ The CRC is the STM32 hardware CRC-32 (polynomial `0x04C11DB7`, initial value `0x
 
 > **Warning:** `0x58` with mode 2 (read and write protection) can only be undone by erasing the whole flash. It also stops the application from starting if used on its sectors.
 
+## Host tool
+
+`host.py` sends the commands from a computer. It needs Python 3 and pyserial:
+
+```
+pip install pyserial
+python host.py ports
+python host.py -p COM5 version
+python host.py -p COM5 flash app.bin
+```
+
+Hold B1 while pressing reset before using it. `python host.py -h` lists every command.
+
+`flash` erases the old application, writes the new one, reads it back to check it, then writes the record. The `protect` command uses write protection only (mode 1).
+
 ## Updating the application
+
+`host.py flash` does these steps:
 
 1. Erase with `0x56` and first sector `0xFF`.
 2. Pad the binary with `0xFF` to a multiple of 4 bytes, then write it from `0x08008000` with `0x57`.
