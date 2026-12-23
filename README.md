@@ -83,7 +83,17 @@ Hold B1 while pressing reset before using it. `python host.py -h` lists every co
 
 In the application's linker script, set flash to start at `0x08008000` with length `0x77FF0`.
 
-## Building
+## Test application
+
+[`blink`](blink) is a small application that blinks LD2 every 200 ms, linked for `0x08008000`. It uses no HAL. A ready `blink.bin` is included:
+
+```
+python host.py -p COM5 flash blink/blink.bin
+```
+
+To see an update working, change `BLINK_MS` in `blink.c`, run `blink/build.bat` and flash it again.
+
+## Building the bootloader
 
 1. Create a CubeMX project for NUCLEO-F446RE with USART2 and CRC enabled.
 2. Replace its `main.c` with the one here, and add `bootloader.c` and `bootloader.h`.
