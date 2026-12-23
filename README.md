@@ -89,6 +89,24 @@ In the application's linker script, set flash to start at `0x08008000` with leng
 2. Replace its `main.c` with the one here, and add `bootloader.c` and `bootloader.h`.
 3. In the linker script, limit flash to 32 KB.
 
+## Roadmap
+
+The next version will move from UART to CAN and work in a similar way to UDS (ISO 14229), the diagnostic protocol used in cars. None of this is implemented yet.
+
+- [ ] Test the current version on a real board
+- [ ] Receive commands over CAN
+- [ ] Add ISO-TP (ISO 15765-2), which splits long messages into CAN frames
+- [ ] Replace the custom commands with UDS-style services:
+
+| Current command | Planned UDS service |
+|---|---|
+| `0x51` Bootloader version | `0x22` ReadDataByIdentifier |
+| `0x56` Erase sectors | `0x31` RoutineControl |
+| `0x57` Write memory | `0x34` RequestDownload, `0x36` TransferData, `0x37` RequestTransferExit |
+| None | `0x10` DiagnosticSessionControl |
+| None | `0x11` ECUReset |
+| None | `0x27` SecurityAccess |
+
 ## Author
 
 Ahmed Maher, mechatronics and embedded systems engineer
