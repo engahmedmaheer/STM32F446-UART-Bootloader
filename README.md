@@ -72,10 +72,6 @@ In the application's linker script, set flash to start at `0x08008000` with leng
 2. Replace its `main.c` with the one here, and add `bootloader.c` and `bootloader.h`.
 3. In the linker script, limit flash to 32 KB.
 
-## Credits
-
-The command set, packet format and function names follow [Mousa Mahmoud's bootloader](https://github.com/Musa-Mahmoud/Bootloader). The code here is a separate implementation that adds the application check, bootloader protection and the remaining commands.
-
 ## Author
 
 Ahmed Maher, mechatronics and embedded systems engineer
